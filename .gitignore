@@ -1,3 +1,7 @@
 *.pdf
 *.PDF
 manuals/
+*.lbdev
+*.lbzip
+!tests/lightburn/*.lbdev
+__pycache__/

@@ -54,6 +54,9 @@ Rules (checked by `scripts/check.py`; the Curvyo app checks the same and is the 
 - An unknown table or key is an error: the format grows only by raising `schema`.
 - Values are copied from the vendor's own public manuals, datasheets or product pages. A manual the vendor
   wrote that is re-hosted on a manual archive (manualslib, manuals.plus) counts; cite the archive URL and say
-  whose manual it is in the source title. The manual files themselves are never added to this repository. Files of
-  LightBurn, Fusion or other programs are never read or copied. Values from other open projects may be
-  used to find a source, never as the source.
+  whose manual it is in the source title. The manual files themselves are never added to this repository.
+- A LightBurn device profile (`.lbdev`, `.lbzip`) the machine vendor publishes counts as a vendor source; cite
+  its download URL. `scripts/lightburn.py import` takes only controller, work area, connection type, baud rate
+  and S value scale from it. A profile you made for your own machine counts as `own`. The device files that
+  ship inside LightBurn, Fusion or other programs are never read or copied, and profile files are never added
+  to this repository. Values from other open projects may be used to find a source, never as the source.
