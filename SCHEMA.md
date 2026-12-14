@@ -114,7 +114,8 @@ machine.work_area = { v = [400, 850], src = "own", at = "measured 2026-12-14" }
 - A variant states only what it changes; the usual value belongs in the base. In the example, LU2-10A without
   extension is 400 × 400 (base), LU3-20A without extension 400 × 380, LU2-10A with the kit 400 × 850.
 - When two chosen variants state different values for the same key, that key is unknown for the combination:
-  nothing is guessed (LU3-20A with the kit above has no work area until a source gives it). A complete entry must still give every combination a controller and a work area.
+  nothing is guessed (LU3-20A with the kit above has no work area until a source gives it). A complete entry gives every
+  combination a controller and a work area, except where its variants disagree on one.
 - LightBurn export writes one device per combination.
 
 ## Controllers
