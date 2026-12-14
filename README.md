@@ -10,7 +10,7 @@ comes with the vendor document it was taken from.**
 
 ## An invitation to every maker tool
 
-If you build **Pew Pew Studio, RayForge, LightBurn, LaserGRBL, xTool Creative Space, gSender, Candle,
+If you build **[PewPew Studio](https://pewpew-studio.com/), RayForge, LightBurn, LaserGRBL, xTool Creative Space, gSender, Candle,
 UGS, bCNC, CNCjs, Kiri:Moto**, or any other program that drives a laser, cutter or mill: please use this
 database. Fork it, vendor it, mirror it, bundle it, rename it or read it straight from here, whichever
 suits you. You don't need to ask, credit us or tell us.
