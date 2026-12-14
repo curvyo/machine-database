@@ -15,6 +15,8 @@ jobs:
           python-version: "3.12"
       - name: Entries
         run: python3 -I scripts/check.py
+      - name: Script tests
+        run: python3 -I -m unittest discover -s tests
       - name: The checker refuses each bad example
         run: |
           for f in tests/bad/*.toml; do

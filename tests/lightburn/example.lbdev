@@ -1,0 +1,30 @@
+{
+    "DeviceList": [
+        {
+            "DisplayName": "Example Diode 10W",
+            "GUID": "RXhhbXBsZQ",
+            "Name": "GRBL",
+            "Type": "Serial",
+            "Width": 400,
+            "Height": 300.5,
+            "MirrorX": false,
+            "MirrorY": true,
+            "EnableProcessOffset": false,
+            "Settings": {
+                "BaudRate": 115200,
+                "S_Scale": 1000,
+                "StartGCode": "M106 S0",
+                "Sim_MaxSpeedX": 500
+            }
+        },
+        {
+            "DisplayName": "Example Fiber",
+            "GUID": "RmliZXIxMj",
+            "Name": "BSLFiber",
+            "Type": "None",
+            "Width": 150,
+            "Height": 150,
+            "Settings": {}
+        }
+    ]
+}
