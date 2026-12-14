@@ -96,9 +96,18 @@ class Checks(unittest.TestCase):
         text = text.replace('[[variants]]\naxis = "module"\nid   = "m20"', '[[variants]]\naxis = "other"\nid   = "m20"')
         self.assertTrue(any("at least two" in p for p in problems(text)))
 
-    def test_every_combination_needs_a_work_area(self):
+    def test_some_combination_needs_a_work_area(self):
         text = ENTRY.replace('work_area  = { v = [400, 400], src = "page", at = "area" }\n', "")
-        self.assertTrue(any("unknown for combination acme-l3--m10--none" in p for p in problems(text)))
+        self.assertEqual(problems(text), [])   # m20 and y850 still give one
+        text = text.replace('machine.work_area     = { v = [400, 380], src = "page", at = "m20 area" }\n', "")
+        text = text.replace('machine.work_area = { v = [400, 850], src = "page", at = "kit" }\n', "")
+        self.assertTrue(any("machine.work_area" in p for p in problems(text)))
+
+    def test_every_combination_needs_a_controller(self):
+        text = ENTRY.replace('controller = { v = "grbl", src = "page", at = "firmware" }\n', "")
+        text = text.replace('laser.optical_power_w = { v = 10, src = "page", at = "m10" }',
+                            'laser.optical_power_w = { v = 10, src = "page", at = "m10" }\nmachine.controller = { v = "grbl", src = "page", at = "x" }')
+        self.assertTrue(any("unknown for combination acme-l3--m20--none" in p for p in problems(text)))
 
     def test_a_variant_cannot_change_the_kind(self):
         text = ENTRY.replace('name = "no extension"', 'name = "no extension"\nmachine.kind = { v = "cnc", src = "page", at = "x" }')
