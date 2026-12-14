@@ -12,7 +12,8 @@ import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ID = re.compile(r"^[a-z0-9-]{3,48}$")
-TOP = {"schema", "id", "name", "vendor", "sources", "machine", "laser", "cnc", "connection", "tool_change", "settings"}
+CONTROLLER = re.compile(r"^[a-z0-9][a-z0-9-]{1,31}$")
+TOP = {"schema", "id", "name", "vendor", "status", "note", "sources", "machine", "laser", "cnc", "connection", "tool_change", "settings"}
 SOURCE_KEYS = {"id", "title", "url"}
 
 
@@ -35,7 +36,7 @@ def one_of(*names):
 TABLES = {
     "machine": {
         "kind": one_of("laser", "cnc"),
-        "controller": one_of("grbl", "grblhal"),
+        "controller": lambda v: isinstance(v, str) and CONTROLLER.match(v) is not None,
         "work_area": lambda v: pair(v) and all(x > 0 for x in v),
         "max_speed": lambda v: number(v) and v > 0,
         "homing": lambda v: isinstance(v, bool),
@@ -82,6 +83,13 @@ def check(path):
     for key in ("name", "vendor"):
         if not isinstance(data.get(key), str) or not data.get(key).strip():
             say(key, "required text")
+    placeholder = data.get("status") == "placeholder"
+    if "status" in data and not placeholder:
+        say("status", "only \"placeholder\" is allowed; leave it out for a complete entry")
+    if "note" in data and (not isinstance(data["note"], str) or not data["note"].strip()):
+        say("note", "must be text")
+    if placeholder and "note" not in data:
+        say("note", "a placeholder says what is missing and why")
 
     sources = data.get("sources")
     ids = set()
@@ -139,7 +147,7 @@ def check(path):
     if not isinstance(machine, dict):
         say("machine", "required table")
     else:
-        for key in ("kind", "controller", "work_area"):
+        for key in ("kind",) if placeholder else ("kind", "controller", "work_area"):
             if key not in machine:
                 say(f"machine.{key}", "required")
     if "laser" in data and kind != "laser":

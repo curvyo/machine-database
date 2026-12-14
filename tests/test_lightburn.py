@@ -104,6 +104,14 @@ class Export(unittest.TestCase):
         del entry["laser"]
         self.assertNotIn("S_Scale", lightburn.to_device(entry)["Settings"])
 
+    def test_refuses_a_placeholder_and_other_controllers(self):
+        entry = self.entry()
+        entry["machine"]["controller"]["v"] = "ruida"
+        self.assertIn("only GRBL", lightburn.not_exportable(entry))
+        entry = self.entry()
+        entry["status"] = "placeholder"
+        self.assertEqual(lightburn.not_exportable(entry), "a placeholder")
+
     def test_refuses_a_mill(self):
         entry = tomllib.loads((ROOT / "data" / "machines" / "sienci-longmill-mk2-12x30.toml").read_text())
         with self.assertRaisesRegex(lightburn.Problem, "lasers"):
@@ -111,7 +119,7 @@ class Export(unittest.TestCase):
 
     def test_every_laser_entry_exports(self):
         lasers = [e for e in (tomllib.loads(p.read_text()) for p in (ROOT / "data" / "machines").glob("*.toml"))
-                  if e["machine"]["kind"]["v"] == "laser"]
+                  if not lightburn.not_exportable(e)]
         self.assertTrue(lasers)
         with tempfile.TemporaryDirectory() as tmp:
             lightburn.write_devices(lasers, pathlib.Path(tmp) / "all.lbzip")
