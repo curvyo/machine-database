@@ -192,10 +192,12 @@ def check(path):
         if "kind" not in machine:
             say("machine.kind", "required")
         if not placeholder and not bad:
-            for combo_id, _, combo, conflicts in machines.expand(data):
-                for key in ("controller", "work_area"):
-                    if key not in combo.get("machine", {}) and ("machine", key) not in conflicts:
-                        say(f"machine.{key}", "required" if combo_id == data["id"] else f"unknown for combination {combo_id}")
+            combos = machines.combinations(data)
+            for combo_id, _, combo in combos:
+                if "controller" not in combo.get("machine", {}):
+                    say("machine.controller", "required" if combo_id == data["id"] else f"unknown for combination {combo_id}")
+            if not any("work_area" in combo.get("machine", {}) for _, _, combo in combos):
+                say("machine.work_area", "required (in the base or in a variant)")
     if "laser" in data and kind != "laser":
         say("laser", "only for kind = laser")
     if ("cnc" in data or "tool_change" in data) and kind != "cnc":
