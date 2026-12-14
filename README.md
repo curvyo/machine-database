@@ -55,6 +55,15 @@ work_area  = { v = [400, 415], src = "manual", at = "Parameters: Engraving Area"
 Every value is `{ v, src, at }`: the value, the source it comes from, and where in that source. If a value
 is not in a vendor document, it is not in the entry. We never guess.
 
+**Any controller.** GRBL, grblHAL, FluidNC, LinuxCNC, Mach3/4, MASSO, Redline, Ruida and more: the list of
+controller names is in [SCHEMA.md](SCHEMA.md#controllers), and a new one is added in the same pull request.
+LightBurn device files exist only for GRBL lasers.
+
+**Placeholders.** A machine we know exists but can't yet fill from vendor documents is kept as a
+placeholder: `status = "placeholder"` and a `note` on what is missing and why. So everyone can see where
+things stand, and anyone with the manual can complete it. Programs should show a placeholder as "known,
+not yet described" and never drive a machine from it.
+
 ## Use the data
 
 **Download.** [curvyo.org/machines](https://curvyo.org/machines/) lists every machine. Each one can be
