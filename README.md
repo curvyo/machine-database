@@ -4,8 +4,9 @@ Facts about laser cutters and CNC mills, one file per machine, for any program t
 Released into the public domain under [CC0 1.0](LICENSE): copy, change and ship it without asking.
 
 - Entries: `data/machines/<id>.toml`, format in [SCHEMA.md](SCHEMA.md).
-- Every value names its source: the vendor's own public manual, datasheet or product page, with the
-  page or section. A value the vendor does not state is left out.
+- Every value names its source: the vendor's own public manual, datasheet or product page (also a
+  vendor manual re-hosted on manualslib or manuals.plus), with the page or section. Manual files are
+  never stored here. A value the vendor does not state is left out.
 - Never copied from the machine files of LightBurn, Fusion or other programs.
 - Check before a pull request: `python3 -I scripts/check.py` (Python 3.11 or later, no packages).
 - Releases are tags `v1`, `v2`, ... Curvyo and the Curvyo connector embed a pinned release; nothing is

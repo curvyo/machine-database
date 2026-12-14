@@ -52,6 +52,8 @@ Rules (checked by `scripts/check.py`; the Curvyo app checks the same and is the 
 - Every other value is `{ v, src, at }`: `src` names a source id, `at` says where in it (page, section).
 - A value the vendor does not state is left out, never guessed.
 - An unknown table or key is an error: the format grows only by raising `schema`.
-- Values are copied from the vendor's own public manuals, datasheets or product pages. Files of
+- Values are copied from the vendor's own public manuals, datasheets or product pages. A manual the vendor
+  wrote that is re-hosted on a manual archive (manualslib, manuals.plus) counts; cite the archive URL and say
+  whose manual it is in the source title. The manual files themselves are never added to this repository. Files of
   LightBurn, Fusion or other programs are never read or copied. Values from other open projects may be
   used to find a source, never as the source.
