@@ -1,0 +1,15 @@
+# Curvyo machine database
+
+Facts about laser cutters and CNC mills, one file per machine, for any program that wants them.
+Released into the public domain under [CC0 1.0](LICENSE): copy, change and ship it without asking.
+
+- Entries: `data/machines/<id>.toml`, format in [SCHEMA.md](SCHEMA.md).
+- Every value names its source: the vendor's own public manual, datasheet or product page, with the
+  page or section. A value the vendor does not state is left out.
+- Never copied from the machine files of LightBurn, Fusion or other programs.
+- Check before a pull request: `python3 -I scripts/check.py` (Python 3.11 or later, no packages).
+- Releases are tags `v1`, `v2`, ... Curvyo and the Curvyo connector embed a pinned release; nothing is
+  downloaded at run time.
+
+Entries describe what a machine is built with. They are never safety limits: the controller's own
+settings and the connector's checks decide what a machine may do.
