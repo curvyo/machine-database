@@ -46,5 +46,27 @@ class Placeholder(unittest.TestCase):
         self.assertEqual(problems(text), [])
 
 
+CNC = PLACEHOLDER.replace('status = "placeholder"\n', "").replace('note   = "Product page blocked; no manual found."\n', "").replace(
+    'kind = { v = "laser", src = "page", at = "title" }\n',
+    'kind = { v = "cnc", src = "page", at = "title" }\n'
+    'controller = { v = "grbl", src = "page", at = "specs" }\n'
+    'work_area = { v = [560, 910], src = "page", at = "specs" }\n',
+)
+
+
+class Table(unittest.TestCase):
+    def test_a_mill_may_state_its_clamping_surface(self):
+        self.assertEqual(problems(CNC + '[cnc]\ntable = { v = [800, 1200], src = "page", at = "specs" }\n'), [])
+
+    def test_the_table_is_two_positive_lengths(self):
+        for bad in ("800", "[800, 0]", "[800, 1200, 20]", '"800x1200"'):
+            text = CNC + f'[cnc]\ntable = {{ v = {bad}, src = "page", at = "specs" }}\n'
+            self.assertTrue(any("cnc.table" in p for p in problems(text)), bad)
+
+    def test_a_laser_has_no_table(self):
+        text = CNC.replace('"cnc"', '"laser"') + '[cnc]\ntable = { v = [800, 1200], src = "page", at = "specs" }\n'
+        self.assertNotEqual(problems(text), [])
+
+
 if __name__ == "__main__":
     unittest.main()
