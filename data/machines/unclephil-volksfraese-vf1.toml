@@ -1,0 +1,19 @@
+schema = 1
+id     = "unclephil-volksfraese-vf1"
+name   = "Uncle Phil Volksfräse VF1"
+vendor = "Uncle Phil"
+status = "placeholder"
+note   = "A self-build design: the designer's page says the size is variable ('Variabel in der Größe') and states no travel, and it lists no fixed controller (Tillboard or Estlcam electronics). Work area, Z travel and settings therefore differ per build and need an owner's measurement (source 'own'). The kit page the designer links at SOROTEC returned 404 (checked 2026-12-17)."
+
+[[sources]]
+id    = "page"
+title = "Volksfräse VF1, Uncle Phil's website (designer's project page)"
+url   = "https://www.unclephil.de/volksfr%C3%A4se-vf1/"
+
+[[sources]]
+id    = "own"
+title = "Own measurements (Curvyo maintainer's Volksfräse VF1 with an Estlcam terminal adapter reflashed to Grbl)"
+
+[machine]
+kind       = { v = "cnc", src = "page", at = "Title 'Volksfräse VF1'; section 'Bauen' (a CNC router from 60 mm aluminium profile)" }
+controller = { v = "grbl", src = "own", at = "Estlcam terminal adapter reflashed to Grbl, reported 2026-12-17" }
